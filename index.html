@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soundboard-Fret Quadrupole</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div>
+          <p>ACOUSTIC WORKSHOP 04</p>
+          <h1>SOUNDBOARD-FRET QUADRUPOLE</h1>
+        </div>
+      </div>
+      <div class="status-cluster">
+        <div class="status">
+          <span>LEVEL</span>
+          <strong id="levelText">01</strong>
+        </div>
+        <div class="status">
+          <span>SECTOR</span>
+          <strong id="sectorText">01 / 04</strong>
+        </div>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">
+          <span id="pauseIcon">Ⅱ</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="left-panel">
+        <div class="panel-heading">
+          <span>QUAD FIELD</span>
+          <b id="fieldStatus">STABLE</b>
+        </div>
+        <div class="field-grid" aria-label="Four-pole field controls">
+          <button class="field-key active" data-field="0" type="button">
+            <span class="key-id">A</span>
+            <span class="pole-sign">N</span>
+          </button>
+          <button class="field-key" data-field="1" type="button">
+            <span class="key-id">S</span>
+            <span class="pole-sign">S</span>
+          </button>
+          <button class="field-key" data-field="2" type="button">
+            <span class="key-id">D</span>
+            <span class="pole-sign">S</span>
+          </button>
+          <button class="field-key" data-field="3" type="button">
+            <span class="key-id">F</span>
+            <span class="pole-sign">N</span>
+          </button>
+        </div>
+        <p class="control-caption">ROTATE FIELD</p>
+        <div class="alternate-readout">
+          <span>NEXT FRET</span>
+          <strong id="nextPole">S</strong>
+        </div>
+        <div class="dial">
+          <div class="dial-line"></div>
+          <div class="dial-core"><span id="fieldAngle">0°</span></div>
+        </div>
+      </aside>
+
+      <section class="track-stage">
+        <canvas id="gameCanvas" width="760" height="520" aria-label="Quadrant Drift game board"></canvas>
+        <div class="stage-vignette"></div>
+        <div class="run-state" id="runState">
+          <span class="eyebrow">SOUNDBOARD TEST 04</span>
+          <h2>ALTERNATE THE<br />QUAD FIELD</h2>
+          <p>Cycle the frets. Focus ions through the winding tube.</p>
+          <div class="level-select" aria-label="Choose a level">
+            <button class="level-btn active" data-level="1" type="button">
+              <span>01</span> GUIDED
+            </button>
+            <button class="level-btn" data-level="2" type="button">
+              <span>02</span> Dissonant
+            </button>
+          </div>
+          <button id="startBtn" type="button">BEGIN RUN <span>→</span></button>
+        </div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="panel-heading">
+          <span>DUAL BATTERY</span>
+          <b id="chargeText">100%</b>
+        </div>
+        <div class="battery">
+          <div class="battery-row">
+            <span class="battery-label">I</span>
+            <div class="battery-track"><div id="batteryFill1" class="battery-fill"></div></div>
+          </div>
+          <div class="battery-row">
+            <span class="battery-label">II</span>
+            <div class="battery-track"><div id="batteryFill2" class="battery-fill"></div></div>
+          </div>
+        </div>
+        <div class="divider"></div>
+        <div class="metrics">
+          <div><span>VELOCITY</span><strong id="speedText">0.0</strong></div>
+          <div><span>IONS</span><strong id="scoreText">000</strong></div>
+        </div>
+        <div class="divider"></div>
+        <div class="tension">
+          <div class="panel-heading">
+            <span>TENSION</span>
+            <b id="tensionText">LOW</b>
+          </div>
+          <div class="string-meter">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      <div class="key-help">
+        <span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>F</kbd> alternate poles</span>
+        <span><kbd>←</kbd><kbd>→</kbd> steer</span>
+        <span><kbd>SHIFT</kbd> dash</span>
+      </div>
+      <div class="footer-line"></div>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
